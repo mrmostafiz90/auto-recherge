@@ -2,8 +2,10 @@ name: Build Windows EXE
 
 on:
   push:
-    branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-windows-exe:
@@ -24,6 +26,8 @@ jobs:
 
       - name: Build Portable Windows EXE
         working-directory: web
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npm run build:win
 
       - name: Upload Windows EXE Artifact
@@ -31,3 +35,4 @@ jobs:
         with:
           name: Auto-Recharge-System-3.0-Windows-EXE
           path: web/dist/*.exe
+          if-no-files-found: error

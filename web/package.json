@@ -3,20 +3,25 @@
   "version": "3.0.0",
   "description": "Auto Recharge System 3.0 Desktop App",
   "author": "Intiaz Ahmed",
+  "license": "MIT",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win"
+    "build:win": "electron-builder --win --x64"
   },
   "build": {
     "appId": "com.autorecharge.system3",
-    "productName": "Auto Recharge System 3.0",
+    "productName": "AutoRechargeSystem3",
+    "directories": {
+      "output": "dist"
+    },
     "files": [
       "main.js",
       "auto-recharge-web.html",
       "package.json"
     ],
     "win": {
+      "signAndEditExecutable": false,
       "target": [
         {
           "target": "portable",
