@@ -1,0 +1,34 @@
+{
+  "name": "auto-recharge-system",
+  "version": "3.0.0",
+  "description": "Auto Recharge System 3.0 Desktop App",
+  "author": "Intiaz Ahmed",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.autorecharge.system3",
+    "productName": "Auto Recharge System 3.0",
+    "files": [
+      "main.js",
+      "auto-recharge-web.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}

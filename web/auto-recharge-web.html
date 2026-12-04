@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Recharge System 3.0</title>
+  <style>
+    :root {
+      --bg: #dce5ee;
+      --panel: #e7eef5;
+      --white: #ffffff;
+      --border: #aab8c6;
+      --border-strong: #7d8e9f;
+      --text: #1a222b;
+      --hint: #555e68;
+      --blue: #1976d2;
+      --main-blue: #aad0f4;
+      --btn-gray: #e5eaf0;
+      --send-bg: #edf1f5;
+      --table-hdr: #e2e8f0;
+      --table-alt: #f7fafc;
+      --green: #1e8e3e;
+      --red: #d32f2f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .window-bar {
+      background: #2f5b89;
+      color: #ffffff;
+      font-size: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .app-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .title-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .title-bar h1 {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 400;
+      text-decoration: underline;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+
+    .menu-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 6px 8px;
+      color: var(--blue);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .menu-btn:hover {
+      background: rgba(25, 118, 210, 0.1);
+      border-color: rgba(25, 118, 210, 0.25);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      gap: 12px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    @media (max-width: 840px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .top-meta-row {
+      display: grid;
+      grid-template-columns: 46% 54%;
+      gap: 8px;
+    }
+
+    .classic-select {
+      width: 100%;
+      height: 44px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0 10px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .classic-select.operator-select {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .dev-box {
+      height: 44px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .dev-box strong {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .big-input {
+      width: 100%;
+      height: 76px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      text-align: center;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      padding: 0 12px;
+    }
+
+    .big-input::placeholder {
+      color: var(--hint);
+      opacity: 1;
+    }
+
+    .big-input:focus, .classic-select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.14);
+    }
+
+    .operator-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .help-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .help-badge:hover {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: var(--border);
+    }
+
+    .send-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mult-select {
+      width: 82px;
+      height: 44px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 0 8px;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .x-label {
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .btn {
+      height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: var(--btn-gray);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(0.97);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-send {
+      flex: 1;
+      background: var(--send-bg);
+      font-size: 19px;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 8px;
+    }
+
+    .btn.active-tab {
+      background: var(--main-blue);
+      border-color: #5d98d6;
+      font-weight: 600;
+    }
+
+    .icy-banner {
+      margin-top: auto;
+      min-height: 76px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background:
+        radial-gradient(circle at 75% 75%, rgba(2, 136, 209, 0.35), transparent 55%),
+        radial-gradient(circle at 30% 60%, rgba(129, 212, 250, 0.55), transparent 60%),
+        linear-gradient(180deg, #f8fcff 0%, #d8f1fc 65%, #9de1f9 100%);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .icy-banner .wallet-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0b3a56;
+    }
+
+    .icy-banner .wallet-sub {
+      font-size: 12px;
+      color: #16557a;
+    }
+
+    .icy-pill {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #90caf9;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 440px;
+    }
+
+    .world-map-box {
+      height: 112px;
+      background: #f5f7fa;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 2px 0;
+    }
+
+    .status-dot {
+      width: 16px;
+      height: 16px;
+      background: #197b19;
+      border: 1px solid #111;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .grid-wrap {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      overflow: auto;
+      max-height: 360px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      min-width: 640px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--table-hdr);
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      padding: 6px 8px;
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--table-alt);
+    }
+
+    tbody tr:hover {
+      background: #e9f3fe;
+    }
+
+    tbody td {
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e6ecf2;
+      padding: 5px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .status-success {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .status-failed {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .offers-wrap {
+      flex: 1;
+      background: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow: auto;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 4px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--main-blue);
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+
+    .offer-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .offer-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .mini-btn.primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a222b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    dialog {
+      margin: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 16px;
+      width: min(92vw, 480px);
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 25, 38, 0.45);
+    }
+
+    .dlg-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .dlg-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dlg-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .dlg-input {
+      flex: 1;
+      min-width: 110px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0 8px;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="window-bar">
+    <span>Auto Recharge System v3.0 — Web Edition</span>
+    <span id="topWalletBadge">Wallet: 5000 Tk</span>
+  </div>
+
+  <main class="app-shell">
+    <header class="title-bar">
+      <h1>Auto Recharge System 3.0</h1>
+      <button class="menu-btn" id="openMenuBtn" title="System Menu &amp; Auto Rules">&#9776;</button>
+    </header>
+
+    <section class="workspace">
+      <div class="left-panel">
+        <div class="top-meta-row">
+          <select id="typeSelect" class="classic-select" aria-label="Recharge Type">
+            <option value="Pre-Paid">Pre-Paid</option>
+            <option value="Post-Paid">Post-Paid</option>
+            <option value="Skitto">Skitto</option>
+          </select>
+
+          <div class="dev-box">
+            <strong>Developed By: Intiaz Ahmed</strong>
+            <span>01740135246 , 01777767099</span>
+          </div>
+        </div>
+
+        <input
+          id="mobileInput"
+          class="big-input"
+          type="tel"
+          maxlength="14"
+          placeholder="Mobile No."
+          aria-label="Mobile Number"
+        />
+
+        <input
+          id="takaInput"
+          class="big-input"
+          type="number"
+          min="10"
+          max="50000"
+          placeholder="Taka"
+          aria-label="Amount in Taka"
+        />
+
+        <div class="operator-row">
+          <button class="help-badge" id="helpBtn" title="MNO Prefix Guide" aria-label="Operator Prefix Guide">
+            <svg width="34" height="34" viewBox="0 0 36 36">
+              <circle cx="12" cy="22" r="10" fill="#29b6f6" />
+              <circle cx="23" cy="13" r="9.5" fill="#ef5350" />
+              <path d="M7 11 C8 22, 16 28, 26 26" stroke="#ffb300" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <text x="8" y="25" font-size="9" font-weight="bold" fill="#fff">?</text>
+              <text x="19" y="16" font-size="9" font-weight="bold" fill="#fff">%</text>
+            </svg>
+          </button>
+
+          <select id="operatorSelect" class="classic-select operator-select" aria-label="Operator">
+            <option value="AUTO">Auto Detect (by prefix)</option>
+            <option value="Grameen">Grameenphone</option>
+            <option value="Robi">Robi</option>
+            <option value="Banglalink">Banglalink</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Teletalk">Teletalk</option>
+          </select>
+        </div>
+
+        <div class="send-row">
+          <select id="multSelect" class="mult-select" aria-label="Multiplier">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+          <span class="x-label">X</span>
+          <button class="btn btn-send" id="sendBtn">SEND</button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn" id="closeBtn">Close</button>
+          <button class="btn active-tab" id="mainViewBtn">Main View</button>
+          <button class="btn" id="offerBtn">Offer</button>
+        </div>
+
+        <div class="icy-banner" id="walletBanner" title="Click to add wallet funds or manage auto rules">
+          <div>
+            <div class="wallet-title" id="bannerWalletText">Wallet: 5000 Tk</div>
+            <div class="wallet-sub" id="bannerRulesText">2 Auto Rules Armed · Click to Manage</div>
+          </div>
+          <span class="icy-pill">+ Add Tk</span>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="world-map-box" aria-label="World Map">
+          <svg viewBox="0 0 600 180" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+            <!-- North America -->
+            <polygon points="30,28 85,22 92,55 45,58" fill="#2e7d32"/>
+            <polygon points="75,22 162,18 175,54 84,58" fill="#ef5350"/>
+            <polygon points="82,58 166,54 152,86 92,82" fill="#fdd835"/>
+            <polygon points="98,82 138,85 132,108 106,100" fill="#26a69a"/>
+            <!-- Greenland -->
+            <polygon points="172,10 226,8 214,38 178,34" fill="#8e24aa"/>
+            <!-- South America -->
+            <polygon points="142,108 190,112 208,142 154,142" fill="#43a047"/>
+            <polygon points="154,142 190,142 172,175 148,166" fill="#fb8c00"/>
+            <!-- Europe -->
+            <polygon points="262,28 322,22 328,55 262,58" fill="#1e88e5"/>
+            <polygon points="268,46 314,46 308,68 258,64" fill="#e53935"/>
+            <!-- Africa -->
+            <polygon points="252,72 330,72 346,102 248,102" fill="#fbc02d"/>
+            <polygon points="270,102 342,102 330,136 286,132" fill="#4caf50"/>
+            <polygon points="286,132 330,134 314,164 294,154" fill="#00acc1"/>
+            <!-- Asia -->
+            <polygon points="330,16 530,24 510,64 330,60" fill="#d32f2f"/>
+            <polygon points="336,60 396,64 390,94 342,86" fill="#00897b"/>
+            <polygon points="396,66 450,66 438,104 402,94" fill="#7cb342"/>
+            <polygon points="432,54 510,56 494,92 432,86" fill="#f9a825"/>
+            <polygon points="456,102 516,106 504,124 452,116" fill="#8e24aa"/>
+            <!-- Australia -->
+            <polygon points="474,132 548,130 542,165 480,160" fill="#fb8c00"/>
+          </svg>
+        </div>
+
+        <div class="status-strip">
+          <span class="status-dot"></span>
+          <span id="lastUpdateText">Last Update: 07:35:13 PM 17/08/21</span>
+        </div>
+
+        <div class="grid-wrap" id="mainGridWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID No.</th>
+                <th>Number</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Transaction ID</th>
+                <th>MNO</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="offers-wrap hidden" id="offersWrap">
+          <div class="filter-chips" id="offerChips"></div>
+          <div id="offersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="menuDialog">
+    <div class="dlg-title">System Menu &amp; Auto-Scheduler</div>
+    <div class="dlg-section">
+      <div><strong>Wallet Balance: <span id="dlgWalletText">5000 Tk</span></strong></div>
+      <div class="dlg-row">
+        <button class="mini-btn" onclick="addFunds(500)">+500 Tk</button>
+        <button class="mini-btn" onclick="addFunds(1000)">+1000 Tk</button>
+        <button class="mini-btn" onclick="addFunds(2000)">+2000 Tk</button>
+        <button class="mini-btn" onclick="addFunds(5000)">+5000 Tk</button>
+      </div>
+      <div class="dlg-row">
+        <input id="customFundInput" class="dlg-input" type="number" placeholder="Custom Tk" />
+        <button class="mini-btn primary" id="addCustomFundBtn">Add</button>
+      </div>
+    </div>
+
+    <div class="dlg-section">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Auto-Recharge Rules</strong>
+        <button class="mini-btn primary" id="toggleNewRuleFormBtn">+ New Rule</button>
+      </div>
+      <div id="newRuleForm" class="hidden" style="margin-top:8px;">
+        <div class="dlg-row">
+          <input id="ruleLabelInput" class="dlg-input" placeholder="Label (e.g. Home SIM)" />
+          <input id="rulePhoneInput" class="dlg-input" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="dlg-row">
+          <input id="ruleAmtInput" class="dlg-input" type="number" placeholder="Taka" value="50" />
+          <select id="ruleSchedInput" class="dlg-input">
+            <option value="Daily Auto Top-Up">Daily Auto Top-Up</option>
+            <option value="Weekly Auto Top-Up">Weekly Auto Top-Up</option>
+            <option value="Monthly 1st">Monthly 1st</option>
+          </select>
+          <button class="mini-btn primary" id="saveRuleBtn">Save</button>
+        </div>
+      </div>
+      <div id="rulesList" style="display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:160px;overflow:auto;"></div>
+    </div>
+
+    <div class="dlg-row" style="justify-content:space-between;">
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" id="clearHistoryBtn">Clear Table</button>
+        <button class="mini-btn" id="resetDemoBtn">Restore Demo</button>
+      </div>
+      <button class="mini-btn primary" id="closeMenuBtn">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="helpDialog">
+    <div class="dlg-title">MNO Operator Prefixes</div>
+    <p style="font-size:13px;line-height:1.7;">
+      017 / 013 &rarr; Grameenphone (Grameen)<br/>
+      018 &rarr; Robi<br/>
+      019 / 014 &rarr; Banglalink<br/>
+      016 &rarr; Airtel<br/>
+      015 &rarr; Teletalk
+    </p>
+    <p style="font-size:12px;color:#555e68;margin-top:8px;">
+      Tip: Tap any row in the transaction table to load its number and amount back into the form.
+    </p>
+    <div class="dlg-row" style="justify-content:flex-end;">
+      <button class="mini-btn primary" onclick="document.getElementById('helpDialog').close()">OK</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "auto_recharge_system_v3_web";
+
+    const DEFAULT_RECORDS = [
+      { idNo: 8491, number: "01778357422", amount: 33, status: "Success", time: "11:00:18 PM", type: "Pre-Paid", transactionId: "BD08132259150430", mno: "Grameen" },
+      { idNo: 8490, number: "01810697248", amount: 29, status: "Success", time: "10:57:27 PM", type: "Pre-Paid", transactionId: "R210813.2257.12001d", mno: "Robi" },
+      { idNo: 8489, number: "01776882884", amount: 33, status: "Success", time: "10:57:02 PM", type: "Pre-Paid", transactionId: "BD08132256200277", mno: "Grameen" },
+      { idNo: 8488, number: "01947982030", amount: 30, status: "Success", time: "10:55:36 PM", type: "Pre-Paid", transactionId: "R210813.2255.260029", mno: "Banglalink" },
+      { idNo: 8487, number: "01301257120", amount: 99, status: "Success", time: "10:45:00 PM", type: "Pre-Paid", transactionId: "BD08132244140146", mno: "Grameen" },
+      { idNo: 8486, number: "01746777368", amount: 79, status: "Success", time: "10:44:24 PM", type: "Pre-Paid", transactionId: "BD08132244150024", mno: "Grameen" },
+      { idNo: 8485, number: "01712355194", amount: 39, status: "Success", time: "10:44:18 PM", type: "Pre-Paid", transactionId: "BD08132243190606", mno: "Grameen" },
+      { idNo: 8484, number: "01979229204", amount: 39, status: "Success", time: "10:39:15 PM", type: "Pre-Paid", transactionId: "R210813.2238.2500c5", mno: "Banglalink" },
+      { idNo: 8483, number: "01734989326", amount: 49, status: "Success", time: "10:32:27 PM", type: "Pre-Paid", transactionId: "BD08132232180163", mno: "Grameen" },
+      { idNo: 8482, number: "01825618170", amount: 19, status: "Success", time: "10:32:13 PM", type: "Pre-Paid", transactionId: "R210813.2231.1200ff", mno: "Robi" },
+      { idNo: 8481, number: "01939229628", amount: 57, status: "Success", time: "10:31:45 PM", type: "Pre-Paid", transactionId: "R210813.2231.260024", mno: "Banglalink" },
+      { idNo: 8480, number: "01940400520", amount: 79, status: "Success", time: "10:30:52 PM", type: "Pre-Paid", transactionId: "R210813.2229.28009b", mno: "Banglalink" },
+      { idNo: 8479, number: "01580522017", amount: 30, status: "Success", time: "10:30:39 PM", type: "Pre-Paid", transactionId: "0813222904188322", mno: "Teletalk" },
+      { idNo: 8478, number: "01983741651", amount: 29, status: "Success", time: "10:20:54 PM", type: "Pre-Paid", transactionId: "R210813.2219.26010e", mno: "Banglalink" },
+      { idNo: 8477, number: "01709028927", amount: 39, status: "Success", time: "10:19:12 PM", type: "Pre-Paid", transactionId: "BD08132217110696", mno: "Grameen" },
+      { idNo: 8476, number: "01731819300", amount: 57, status: "Success", time: "10:18:36 PM", type: "Pre-Paid", transactionId: "BD08132217220220", mno: "Grameen" },
+      { idNo: 8475, number: "01889142467", amount: 19, status: "Success", time: "10:17:09 PM", type: "Pre-Paid", transactionId: "R210813.2215.170106", mno: "Robi" }
+    ];
+
+    const DEFAULT_RULES = [
+      { id: "ar_1", label: "Office Primary SIM", number: "01778357422", mno: "Grameen", amount: 50, schedule: "Weekly Auto Top-Up", enabled: true },
+      { id: "ar_2", label: "Home Router SIM", number: "01810697248", mno: "Robi", amount: 99, schedule: "Monthly Data Pack", enabled: true }
+    ];
+
+    const OFFERS = [
+      { id: "gp1", mno: "Grameen", title: "GP 30GB + 500 Min", details: "30 Days Combo Pack", price: 499 },
+      { id: "gp2", mno: "Grameen", title: "GP 1.5GB Social", details: "7 Days Auto-Pack", price: 79 },
+      { id: "gp3", mno: "Grameen", title: "GP 45 Min Talktime", details: "24 Hours Voice Bundle", price: 33 },
+      { id: "rb1", mno: "Robi", title: "Robi 25GB Super Net", details: "30 Days High Speed 4.5G", price: 399 },
+      { id: "rb2", mno: "Robi", title: "Robi 500MB + 20 Min", details: "3 Days Saver Pack", price: 29 },
+      { id: "bl1", mno: "Banglalink", title: "BL 20GB + 300 Min", details: "30 Days All-Net Combo", price: 349 },
+      { id: "bl2", mno: "Banglalink", title: "BL 1GB Quick Data", details: "3 Days Pack", price: 39 },
+      { id: "at1", mno: "Airtel", title: "Airtel 15GB Youth", details: "15 Days Stream & Gaming", price: 199 },
+      { id: "at2", mno: "Airtel", title: "Airtel 100 Min", details: "7 Days Any Local Number", price: 57 },
+      { id: "tt1", mno: "Teletalk", title: "Teletalk 2GB Bornomala", details: "7 Days Student Special", price: 30 }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        walletBalance: 5000,
+        nextIdNo: 8492,
+        lastUpdate: "07:35:13 PM 17/08/21",
+        records: [...DEFAULT_RECORDS],
+        rules: [...DEFAULT_RULES]
+      };
+    }
+
+    let state = loadState();
+    let offerFilter = "ALL";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function detectMno(num) {
+      const d = num.replace(/\D/g, "");
+      const norm = d.startsWith("880") ? "0" + d.slice(3) : d;
+      const p = norm.slice(0, 3);
+      if (p === "017" || p === "013") return "Grameen";
+      if (p === "018") return "Robi";
+      if (p === "019" || p === "014") return "Banglalink";
+      if (p === "016") return "Airtel";
+      if (p === "015") return "Teletalk";
+      return "Grameen";
+    }
+
+    function nowShortTime() {
+      return new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+    }
+
+    function nowFullStamp() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${nowShortTime()} ${dd}/${mm}/${yy}`;
+    }
+
+    function genTxId(mno) {
+      const r = Math.floor(100000 + Math.random() * 899999);
+      const d = new Date();
+      const stamp = `${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
+      if (mno === "Grameen") return `BD${stamp}${r}`;
+      if (mno === "Robi") return `R21${stamp}.${String(r).slice(0, 4)}d`;
+      if (mno === "Banglalink") return `R21${stamp}.${String(r).slice(0, 4)}b`;
+      if (mno === "Airtel") return `A21${stamp}.${String(r).slice(0, 4)}a`;
+      return `${stamp}${r}`;
+    }
+
+    function render() {
+      document.getElementById("topWalletBadge").textContent = `Wallet: ${state.walletBalance} Tk`;
+      document.getElementById("bannerWalletText").textContent = `Wallet: ${state.walletBalance} Tk`;
+      document.getElementById("dlgWalletText").textContent = `${state.walletBalance} Tk`;
+      const armed = state.rules.filter(r => r.enabled).length;
+      document.getElementById("bannerRulesText").textContent = `${armed} Auto Rules Armed · Click to Manage`;
+      document.getElementById("lastUpdateText").textContent = `Last Update: ${state.lastUpdate}`;
+
+      const tbody = document.getElementById("recordsBody");
+      tbody.innerHTML = "";
+      if (state.records.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="padding:28px;color:#555e68;">No transactions yet. Enter Mobile No. &amp; Taka and click SEND.</td></tr>`;
+      } else {
+        state.records.forEach(r => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${r.idNo}</td>
+            <td>${r.number}</td>
+            <td>${r.amount}</td>
+            <td class="${r.status === 'Success' ? 'status-success' : 'status-failed'}">${r.status}</td>
+            <td>${r.time}</td>
+            <td>${r.type}</td>
+            <td>${r.transactionId}</td>
+            <td>${r.mno}</td>
+          `;
+          tr.onclick = () => {
+            document.getElementById("mobileInput").value = r.number;
+            document.getElementById("takaInput").value = r.amount;
+            document.getElementById("typeSelect").value = r.type;
+            document.getElementById("operatorSelect").value = r.mno;
+            showToast(`Loaded ${r.number} · ${r.amount} Tk`);
+          };
+          tbody.appendChild(tr);
+        });
+      }
+
+      renderOffers();
+      renderRules();
+    }
+
+    function renderOffers() {
+      const chipsWrap = document.getElementById("offerChips");
+      const mnos = ["ALL", "Grameen", "Robi", "Banglalink", "Airtel", "Teletalk"];
+      chipsWrap.innerHTML = "";
+      mnos.forEach(m => {
+        const b = document.createElement("button");
+        b.className = "chip" + (offerFilter === m ? " active" : "");
+        b.textContent = m === "ALL" ? "All MNO" : m;
+        b.onclick = () => { offerFilter = m; renderOffers(); };
+        chipsWrap.appendChild(b);
+      });
+
+      const list = document.getElementById("offersList");
+      list.innerHTML = "";
+      OFFERS.filter(o => offerFilter === "ALL" || o.mno === offerFilter).forEach(o => {
+        const row = document.createElement("div");
+        row.className = "offer-card";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700;font-size:13px;">[${o.mno}] ${o.title}</div>
+            <div style="font-size:11px;color:#555e68;">${o.details}</div>
+          </div>
+          <div class="offer-actions">
+            <button class="mini-btn">${o.price} Tk</button>
+            <button class="mini-btn primary">Send</button>
+          </div>
+        `;
+        const [fillBtn, sendBtn] = row.querySelectorAll("button");
+        fillBtn.onclick = () => {
+          document.getElementById("takaInput").value = o.price;
+          document.getElementById("operatorSelect").value = o.mno;
+          showToast(`Filled ${o.title} (${o.price} Tk)`);
+        };
+        sendBtn.onclick = () => {
+          document.getElementById("takaInput").value = o.price;
+          document.getElementById("operatorSelect").value = o.mno;
+          executeSend();
+        };
+        list.appendChild(row);
+      });
+    }
+
+    function renderRules() {
+      const wrap = document.getElementById("rulesList");
+      wrap.innerHTML = "";
+      state.rules.forEach(rule => {
+        const div = document.createElement("div");
+        div.className = "offer-card";
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:700;font-size:13px;">${rule.label} · ${rule.amount} Tk</div>
+            <div style="font-size:11px;color:#555e68;">${rule.number} (${rule.mno}) · ${rule.schedule}</div>
+          </div>
+          <div class="offer-actions">
+            <button class="mini-btn primary">Run</button>
+            <button class="mini-btn">${rule.enabled ? "ON" : "OFF"}</button>
+            <button class="mini-btn">Del</button>
+          </div>
+        `;
+        const [runB, togB, delB] = div.querySelectorAll("button");
+        runB.onclick = () => {
+          if (state.walletBalance < rule.amount) {
+            showToast("Insufficient wallet balance");
+            return;
+          }
+          const stamp = nowFullStamp();
+          state.walletBalance -= rule.amount;
+          state.lastUpdate = stamp;
+          state.records.unshift({
+            idNo: state.nextIdNo++,
+            number: rule.number,
+            amount: rule.amount,
+            status: "Success",
+            time: nowShortTime(),
+            type: "Pre-Paid",
+            transactionId: genTxId(rule.mno),
+            mno: rule.mno
+          });
+          saveState();
+          render();
+          showToast(`Auto-recharged ${rule.amount} Tk to ${rule.number}`);
+        };
+        togB.onclick = () => {
+          rule.enabled = !rule.enabled;
+          saveState();
+          render();
+        };
+        delB.onclick = () => {
+          state.rules = state.rules.filter(r => r.id !== rule.id);
+          saveState();
+          render();
+        };
+        wrap.appendChild(div);
+      });
+    }
+
+    function executeSend() {
+      const mobileRaw = document.getElementById("mobileInput").value.replace(/\D/g, "");
+      const amount = parseInt(document.getElementById("takaInput").value, 10);
+      const mult = parseInt(document.getElementById("multSelect").value, 10) || 1;
+      const type = document.getElementById("typeSelect").value;
+      const opChoice = document.getElementById("operatorSelect").value;
+
+      if (mobileRaw.length < 10) {
+        showToast("Enter a valid 11-digit Mobile No.");
+        return;
+      }
+      if (!amount || amount < 10) {
+        showToast("Enter Taka amount (min 10 Tk)");
+        return;
+      }
+      const total = amount * mult;
+      if (state.walletBalance < total) {
+        showToast(`Insufficient wallet balance (${total} Tk needed)`);
+        return;
+      }
+
+      const mno = opChoice === "AUTO" ? detectMno(mobileRaw) : opChoice;
+      const stamp = nowFullStamp();
+      for (let i = 0; i < mult; i++) {
+        state.walletBalance -= amount;
+        state.records.unshift({
+          idNo: state.nextIdNo++,
+          number: mobileRaw,
+          amount: amount,
+          status: "Success",
+          time: nowShortTime(),
+          type: type,
+          transactionId: genTxId(mno),
+          mno: mno
+        });
+      }
+      state.lastUpdate = stamp;
+      saveState();
+      render();
+      showToast(`Sent ${amount} Tk x ${mult} (${total} Tk) to ${mobileRaw} [${mno}]`);
+    }
+
+    window.addFunds = function(amt) {
+      if (!amt || amt <= 0) return;
+      state.walletBalance += amt;
+      state.lastUpdate = nowFullStamp();
+      saveState();
+      render();
+      showToast(`Added ${amt} Tk to wallet`);
+    };
+
+    document.getElementById("sendBtn").onclick = executeSend;
+    document.getElementById("closeBtn").onclick = () => {
+      document.getElementById("mobileInput").value = "";
+      document.getElementById("takaInput").value = "";
+      document.getElementById("multSelect").value = "1";
+      document.getElementById("operatorSelect").value = "AUTO";
+      showToast("Form cleared");
+    };
+
+    document.getElementById("mainViewBtn").onclick = () => {
+      document.getElementById("mainViewBtn").classList.add("active-tab");
+      document.getElementById("offerBtn").classList.remove("active-tab");
+      document.getElementById("mainGridWrap").classList.remove("hidden");
+      document.getElementById("offersWrap").classList.add("hidden");
+    };
+
+    document.getElementById("offerBtn").onclick = () => {
+      document.getElementById("offerBtn").classList.add("active-tab");
+      document.getElementById("mainViewBtn").classList.remove("active-tab");
+      document.getElementById("offersWrap").classList.remove("hidden");
+      document.getElementById("mainGridWrap").classList.add("hidden");
+    };
+
+    document.getElementById("helpBtn").onclick = () => document.getElementById("helpDialog").showModal();
+    document.getElementById("openMenuBtn").onclick = () => document.getElementById("menuDialog").showModal();
+    document.getElementById("walletBanner").onclick = () => document.getElementById("menuDialog").showModal();
+    document.getElementById("closeMenuBtn").onclick = () => document.getElementById("menuDialog").close();
+
+    document.getElementById("addCustomFundBtn").onclick = () => {
+      const val = parseInt(document.getElementById("customFundInput").value, 10);
+      if (val > 0) {
+        addFunds(val);
+        document.getElementById("customFundInput").value = "";
+      }
+    };
+
+    document.getElementById("toggleNewRuleFormBtn").onclick = () => {
+      document.getElementById("newRuleForm").classList.toggle("hidden");
+    };
+
+    document.getElementById("saveRuleBtn").onclick = () => {
+      const label = document.getElementById("ruleLabelInput").value.trim();
+      const num = document.getElementById("rulePhoneInput").value.replace(/\D/g, "");
+      const amt = parseInt(document.getElementById("ruleAmtInput").value, 10);
+      const sched = document.getElementById("ruleSchedInput").value;
+      if (num.length < 10 || !amt || amt < 10) {
+        showToast("Valid mobile number & amount (>=10 Tk) required");
+        return;
+      }
+      state.rules.unshift({
+        id: "ar_" + Date.now(),
+        label: label || "Auto Line",
+        number: num,
+        mno: detectMno(num),
+        amount: amt,
+        schedule: sched,
+        enabled: true
+      });
+      saveState();
+      render();
+      document.getElementById("newRuleForm").classList.add("hidden");
+      showToast("Auto rule saved");
+    };
+
+    document.getElementById("clearHistoryBtn").onclick = () => {
+      state.records = [];
+      state.lastUpdate = nowFullStamp();
+      saveState();
+      render();
+      showToast("Table cleared");
+    };
+
+    document.getElementById("resetDemoBtn").onclick = () => {
+      state = {
+        walletBalance: 5000,
+        nextIdNo: 8492,
+        lastUpdate: "07:35:13 PM 17/08/21",
+        records: [...DEFAULT_RECORDS],
+        rules: [...DEFAULT_RULES]
+      };
+      saveState();
+      render();
+      showToast("Restored demo records");
+    };
+
+    render();
+  </script>
+</body>
+</html>
