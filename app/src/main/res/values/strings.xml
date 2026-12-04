@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Recharge</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_rules">Auto Rules</string>
+    <string name="nav_history">History</string>
+    <string name="wallet_balance_label">Wallet Balance</string>
+    <string name="add_funds">Add Funds</string>
+    <string name="quick_recharge">Quick Top-Up</string>
+    <string name="create_rule">New Auto Rule</string>
+    <string name="active_rules_title">Active Auto-Recharge Rules</string>
+    <string name="recent_activity_title">Recent Recharges</string>
+    <string name="empty_rules_title">No auto-recharge rules yet</string>
+    <string name="empty_rules_subtitle">Add a mobile number or utility account to automatically top up when balance drops or on a schedule.</string>
+    <string name="empty_history_title">No recharge history yet</string>
+    <string name="empty_history_subtitle">Completed manual and automated top-ups will appear here.</string>
+    <string name="cd_wallet_banner">Auto Recharge geometric wave header</string>
+    <string name="cd_run_rule">Run recharge now</string>
+    <string name="cd_delete_rule">Delete rule</string>
+    <string name="cd_back">Navigate back</string>
+</resources>

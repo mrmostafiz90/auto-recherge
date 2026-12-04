@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Auto Recharge",
+  "description": "Smart mobile balance & utility auto-recharge scheduler, wallet manager, and top-up tracker.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
